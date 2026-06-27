@@ -1,0 +1,107 @@
+/* === VARIABLES === */
+:root {
+  --mocha: #A5856E;
+  --blue: #A0D4E0;
+  --grey: #F2F0EA;
+  --dark: #2C2C2C;
+  --font-head: 'Montserrat', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--grey);
+  color: var(--dark);
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--mocha);
+}
+.logo {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: white;
+  font-size: 1.3rem;
+}
+.nav-links {
+  display: none; /* Mobile: hidden */
+  list-style: none;
+  gap: 1.5rem;
+}
+.nav-links a { color: white; text-decoration: none; }
+.hamburger {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--blue);
+}
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  margin-bottom: 1rem;
+}
+.hero p { margin-bottom: 1.5rem; }
+.cta-btn {
+  background: var(--mocha);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* CARDS */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Mobile: single column */
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+}
+.card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--mocha);
+}
+.card h2 {
+  font-family: var(--font-head);
+  margin-bottom: 0.5rem;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--dark);
+  color: white;
+}
+
+/* === TABLET: 768px === */
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+  .hamburger { display: none; }
+  .content-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* === DESKTOP: 1024px === */
+@media (min-width: 1024px) {
+  .content-grid { grid-template-columns: repeat(3, 1fr); }
+  nav { padding: 1rem 3rem; }
+  .hero { padding: 5rem 3rem; }
+}
